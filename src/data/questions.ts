@@ -29,6 +29,12 @@ const DELTA_MOD = {
     "Diagram referred to by the question. Modulador = modulator, Demodulador = demodulator, FPB = low-pass filter.",
 };
 
+const LIMITER_CURVE = {
+  src: "/images/limiter-static-curve.svg",
+  caption:
+    "Static input-output transfer curve (v_i vs v_o in dB) of the dynamic processor referred to by the question.",
+};
+
 const DITHER_DR_NOTE =
   "Dither also lets you resolve signals below 1 LSB, so some texts say it extends the effective dynamic range; (b) is the standard expected answer.";
 
@@ -1979,7 +1985,374 @@ const topics345Extended: Question[] = [
   },
 ];
 
+// ============================================================================
+// REAL MOODLE TEST: UNITS 1 TO 5 (CAPTURED FROM ABCD_TEST SCREENSHOTS)
+// ============================================================================
+
+const moodleTestUnits1to5: Question[] = [
+  {
+    number: 1,
+    text: "Which quantizer is used widely in audio compression codecs?",
+    options: [
+      "Floating point systems",
+      "Companding systems",
+      "Block floating point systems",
+      "Sigma/Delta",
+    ],
+    correct: 2,
+    explanation:
+      "Block Floating Point Systems (BFPS) group samples into blocks sharing a single exponent (scale factor) computed from the sample of greatest amplitude, while storing one mantissa per sample. This significantly reduces data rate and is widely used in audio codecs such as MPEG/MP3 (Unit 2, slide 54; Unit 4, slide 57).",
+  },
+  {
+    number: 2,
+    text: "In an ADC, which problem produces anharmonics?",
+    options: [
+      "Oversampling",
+      "Birdsinging",
+      "Granulation noise",
+      "Jitter",
+    ],
+    correct: 1,
+    explanation:
+      "In birdsinging (canto de pájaros), a low-level sinusoid alternating between two quantization levels turns into a square-like wave, generating high-frequency harmonics above Fs/2. These harmonics alias back into the audible band at non-integer multiples of the fundamental frequency — i.e., anharmonics (Unit 2, slide 39).",
+  },
+  {
+    number: 3,
+    text: "Which is the common standard buffer size?",
+    options: [
+      "2048 samples",
+      "256 samples",
+      "512 samples",
+      "1024 samples",
+    ],
+    correct: 2,
+    explanation:
+      "For real-time audio block processing on general-purpose computers, the standard buffer size is 512 samples (approximately 10 ms: 11.61 ms at 44.1 kHz or 10.67 ms at 48 kHz), giving the CPU enough time to process each block via double buffering (Unit 3, slides 10 & 12).",
+  },
+  {
+    number: 4,
+    text: "When time processing the audio signal, we are not going to produce:",
+    options: [
+      "Reverb",
+      "Delay",
+      "Leakage",
+      "Echos",
+    ],
+    correct: 2,
+    explanation:
+      "Delay, echoes, and reverb are all classic time-domain audio effects. Spectral leakage occurs specifically when transforming finite windowed blocks of a signal into the frequency domain (FFT/DFT) (Unit 3, slide 18).",
+  },
+  {
+    number: 5,
+    text: "Being the figure the static curve of a dynamic processor, we can assure that is referred to:",
+    options: [
+      "Noise gate",
+      "Linear compressor",
+      "Limiter",
+      "Expander",
+    ],
+    correct: 2,
+    image: LIMITER_CURVE,
+    explanation:
+      "Below the threshold (LT = −20 dB), the signal follows the 1:1 unity-gain diagonal untouched. Above −20 dB, the output curve becomes completely horizontal (compression ratio ∞:1), capping output level strictly at −20 dB — the exact static curve of a hard limiter (Unit 3, slides 89–90).",
+  },
+  {
+    number: 6,
+    text: "What parameter can't be adjusted in a semi-parametric equalizer?",
+    options: [
+      "Gain",
+      "None of the above",
+      "Central frequency",
+      "Quality factor",
+    ],
+    correct: 3,
+    explanation:
+      "A fully parametric equalizer lets you control Gain (G), Center Frequency (f0), and Quality Factor (Q). In a semi-parametric equalizer, Gain and Center Frequency are adjustable, while the Quality Factor (Q) is fixed (Unit 3, slides 68–69).",
+  },
+  {
+    number: 7,
+    text: "Updating parameters on zero crossings achieves:",
+    options: [
+      "A better performance",
+      "A reduction of the quantization noise",
+      "A better dynamic range",
+      "A reduction on the signal distortion",
+    ],
+    correct: 3,
+    explanation:
+      "Updating gain or filter coefficients only when the audio waveform crosses zero avoids sudden amplitude discontinuities, preventing audible clicks, zipper noise, and switching distortion.",
+  },
+  {
+    number: 8,
+    text: "Generally, we can say common multi-task computers...",
+    options: [
+      "Are suitable for real time processing tasks if they have several cores",
+      "Are the ideal option for real time audio processing tasks",
+      "Are suitable or not, depending on the spectral contents of the audio to be processed in real time",
+      "Are not suitable for real time processing tasks",
+    ],
+    correct: 3,
+    explanation:
+      "Common multitasking operating systems divide CPU time into time slots (~5 ms) shared among many programs, so even multi-core GHz processors cannot guarantee sample-by-sample hard real-time deadlines (1/Fs ≈ 20 µs) the way dedicated DSPs do — which is why audio cards must use block buffering (Unit 3, slides 6–8).",
+  },
+  {
+    number: 9,
+    text: "The Wiener filter needs to know:",
+    options: [
+      "The noise PSD",
+      "The PSD of the cleaned signal",
+      "The PSD of both the contaminated and clean signals",
+      "The contaminated signal PSD",
+    ],
+    correct: 2,
+    explanation:
+      "In the frequency domain, the optimal Wiener filter magnitude response is |H(f)| = Pd(f) / Px(f), requiring both the Power Spectral Density of the desired (clean) signal Pd(f) and the Power Spectral Density of the contaminated signal Px(f) (Unit 3, slides 127 & 129).",
+  },
+  {
+    number: 10,
+    text: "When applying block processing in frequency we will have to deal with:",
+    options: [
+      "Aliasing",
+      "Leakage",
+      "Latency",
+      "All of the above",
+    ],
+    correct: 3,
+    explanation:
+      "Frequency-domain block processing involves all three effects: block buffering introduces latency (Unit 3, slide 10–12), finite windowing in the FFT introduces unavoidable spectral leakage (slide 18), and circular convolution introduces time aliasing in the first N−1 samples (e.g., handled by Overlap-Save, slide 20).",
+  },
+  {
+    number: 11,
+    text: "Which dynamic processor should you use to assure the speakers integrity?",
+    options: [
+      "Hard limiter",
+      "Compressor",
+      "Noise gate",
+      "Expander",
+    ],
+    correct: 0,
+    explanation:
+      "A hard limiter (∞:1 ratio above the Limiter Threshold) acts as an absolute ceiling on peak levels so the output signal can never exceed LT, preventing amplifier clipping and protecting loudspeaker drivers from physical overload (Unit 3, slides 89–90).",
+  },
+  {
+    number: 12,
+    text: "How do we connect all the filters of an equalizer?",
+    options: [
+      "Peak filters in cascade and shelving filters in parallel",
+      "In cascade",
+      "Peak filters in parallel and shelving filters is cascade",
+      "In parallel",
+    ],
+    correct: 1,
+    explanation:
+      "An equalizer is built as a series (cascade) connection of 1st-order shelving filters (for low and high frequency bands) and 2nd-order peak filters (for mid-frequency bands) so each stage boosts or cuts its band sequentially (Unit 3, slide 66).",
+  },
+  {
+    number: 13,
+    text: "The MPEG2 AAC norm...",
+    options: [
+      "All of the above.",
+      "Is backward compatible with MPEG-1",
+      "Then central and surround channels are mixed with the two frontal speakers, to allow backward compatibility.",
+      "Uses a binary rate of 320 Kbps for 5 channels",
+    ],
+    correct: 3,
+    explanation:
+      "MPEG-2 AAC is also known as NBC (Non-Backward Compatible) — options (b) and (c) describe MPEG-2 BC, not AAC. AAC dropped MPEG-1 compatibility to achieve much higher efficiency, reaching 320 kbps for 5 full-bandwidth channels (exceeding its original 384 kbps goal; Unit 4, slides 69–71).",
+  },
+  {
+    number: 14,
+    text: "The AAC version of MPEG2:",
+    options: [
+      "Incorporates a mixdown scheme for use in stereo devices",
+      "All the channels are mixed in the two stereo to force the backward compatibility",
+      "Uses a bit rate of 320 Kbps for 5 channels",
+      "Is compatible with MPEG-1",
+    ],
+    correct: 2,
+    explanation:
+      "MPEG-2 AAC (Non-Backward Compatible) does NOT mix channels into stereo to maintain MPEG-1 compatibility (that mixdown scheme belongs to MPEG-2 BC, which required at least 640 kbps). Instead, AAC achieves transparent 5-channel audio at 320 kbps (Unit 4, slides 69–71).",
+    note: "Variant phrasing of Question 13 that also appeared in the same Moodle question bank.",
+  },
+  {
+    number: 15,
+    text: "The sentence 'wider bandwidths produce higher masking thresholds' is talking about:",
+    options: [
+      "Masking asymmetry",
+      "Temporal masking",
+      "The spreading function",
+      "Pre-masking",
+    ],
+    correct: 0,
+    explanation:
+      "Masking depends on both the masker and maskee spectra: a narrowband noise masks a pure tone much more effectively than a pure tone masks a narrowband noise because wider bandwidths produce higher masking thresholds. This phenomenon is called masking asymmetry (Unit 4, slide 23).",
+  },
+  {
+    number: 16,
+    text: "Pre-masking...",
+    options: [
+      "Is a collateral effect of the pre-echos.",
+      "Is produced when a high level signal precedes a low level signal.",
+      "Is produced when a low level signal precedes a high level signal.",
+      "Is produced when two signals are received simultaneously.",
+    ],
+    correct: 2,
+    explanation:
+      "Pre-masking (backward temporal masking) occurs when a quiet sound occurring shortly before (~5–20 ms) a loud sound is rendered inaudible by the subsequent louder masker. Option (b) describes post-masking, and (d) describes simultaneous/frequency masking.",
+  },
+  {
+    number: 17,
+    text: "If in an MPEG coder the SMR is 22 dB, how many bits should we use for quantizing?",
+    options: [
+      "16",
+      "8",
+      "23",
+      "4",
+    ],
+    correct: 3,
+    explanation:
+      "To keep quantization noise below the masking threshold (NMR = SMR − SNR < 0), we need SNR ≈ 6·N > SMR. With N = 3 bits, SNR ≈ 18 dB < 22 dB (noise audible). With N = 4 bits, SNR ≈ 24 dB > 22 dB, so 4 bits is the minimum required.",
+  },
+  {
+    number: 18,
+    text: "Regarding the lossy compressors, we can say:",
+    options: [
+      "The quality loss is under control",
+      "All of them are correct.",
+      "They allow compression ratios that spend less than 1 bit per sample.",
+      "They produce a signal that sounds similar to the original.",
+    ],
+    correct: 1,
+    explanation:
+      "All three statements are key characteristics of lossy audio codecs: they introduce controlled quality loss (via psychoacoustic masking), output an acoustically similar signal, and achieve high compression ratios of less than 1 bit per sample vs ~10 bits/sample for lossless codecs (Unit 4, slides 4–5).",
+  },
+  {
+    number: 19,
+    text: "How do we connect all the filters of an MPEG filter bank?",
+    options: [
+      "In parallel",
+      "In cascade",
+      "Peak filters in cascade and shelving filters in parallel",
+      "Peak filters in parallel and shelving filters is cascade",
+    ],
+    correct: 0,
+    explanation:
+      "An MPEG sub-band filter bank splits the input audio signal s(n) simultaneously into 32 frequency sub-bands using 32 band-pass analysis filters H_0(z)…H_31(z) connected in parallel, followed by decimation and coding of each band (Unit 4, slides 38–39).",
+  },
+  {
+    number: 20,
+    text: "Spatial aliasing, is an undesired effect that appears in WFS due to:",
+    options: [
+      "The gap between speakers.",
+      "The diffraction produced by the extremes of the array",
+      "The directionality of the speakers.",
+      "A erroneous sampling frequency",
+    ],
+    correct: 0,
+    explanation:
+      "Because a Wave-Field Synthesis (WFS) array samples the acoustic wavefront spatially using discrete loudspeakers separated by a physical distance Δx (gap), spatial aliasing occurs above f_alias = c / (2·Δx).",
+  },
+  {
+    number: 21,
+    text: "The phantom image doesn't depend on:",
+    options: [
+      "The understanding of the sources message",
+      "The spectral content of the sources",
+      "The level of each source",
+      "The position of different sources",
+    ],
+    correct: 0,
+    explanation:
+      "A phantom image from coherent sources is located at the level-weighted mean of the physical source positions (sum of locations) and also depends on spectral content (high frequencies are more diffuse due to pinna interference). Whether the listener understands the semantic message is irrelevant (Unit 5, slide 20).",
+  },
+  {
+    number: 22,
+    text: "In transaural systems, how many HRTFs are needed to build the crosstalk canceller?",
+    options: [
+      "2",
+      "3",
+      "6",
+      "4",
+    ],
+    correct: 3,
+    explanation:
+      "A stereo transaural system models all four acoustic paths between the two loudspeakers and the two ears using a 2×2 matrix of 4 HRTFs: H_11 (H_LL), H_12 (H_LR), H_21 (H_RL), and H_22 (H_RR), which is inverted to cancel crosstalk (Unit 5, slides 80–82).",
+  },
+  {
+    number: 23,
+    text: "Which is the most precise panning law?",
+    options: [
+      "Cosine law",
+      "Sine law",
+      "Tangent law",
+      "Linear law",
+    ],
+    correct: 2,
+    explanation:
+      "The Bennett-Bauer Tangent Law — tan(θ_p)/tan(φ_0) = (g_L − g_R)/(g_L + g_R) — maintains constant perceived energy and yields the most accurate phantom source localization among stereo amplitude panning laws (Unit 5, slide 40).",
+  },
+  {
+    number: 24,
+    text: "Which one of these systems allows elevation effects?",
+    options: [
+      "VBAP",
+      "10.2",
+      "22.2",
+      "All the other answers are correct",
+    ],
+    correct: 3,
+    explanation:
+      "All three systems support elevation: 10.2 includes 2 height channels at 45° elevation (Unit 5, slide 53), NHK's 22.2 divides speakers into 3 vertical layers (slide 55), and 3D VBAP uses speaker triangles with an elevated third speaker to pan in 3D (slide 57).",
+  },
+  {
+    number: 25,
+    text: "What is the parameter used in VBAP to simulate phantom sources?",
+    options: [
+      "HRTF",
+      "HRIR",
+      "ITD",
+      "IID",
+    ],
+    correct: 3,
+    explanation:
+      "VBAP stands for Vector Base Amplitude Panning. Like stereo panning, it generalizes the tangent law to 2 or 3 speakers by adjusting only loudspeaker gains/amplitudes, which relies on Interaural Intensity Differences (IID / ILD) (Unit 5, slides 37 & 57).",
+  },
+  {
+    number: 26,
+    text: "The cone confusion is:",
+    options: [
+      "The space region in which a source produces the opposite values for ITD and ILD, so they cancel each other.",
+      "The space region in which a source produces diffraction.",
+      "The space region in which a source produces the same ITD and ILD values.",
+      "The space region in which a source produces a null ITD.",
+    ],
+    correct: 2,
+    explanation:
+      "Because of rotational symmetry around the interaural axis connecting both ears, every sound source lying on the surface of a cone centered on that axis produces the exact same ITD and ILD/IID values, causing front-back and elevation ambiguity (Unit 5, slide 13).",
+  },
+  {
+    number: 27,
+    text: "The theater sound system that used three different projectors at the same time was:",
+    options: [
+      "Cinerama",
+      "Dolby stereo",
+      "Cinemascope",
+      "Sensurround",
+    ],
+    correct: 0,
+    explanation:
+      "Introduced in 1952, Cinerama used 3 synchronized projectors onto a wide curved panoramic screen paired with 7 discrete audio channels stored on a separate magnetic multitrack player (Unit 5, slide 125).",
+  },
+];
+
 export const exams: Exam[] = [
+  // --- REAL MOODLE TEST: UNITS 1 TO 5 ---
+  {
+    id: "moodle-units-1-to-5",
+    title: "Real Moodle Test – Units 1 to 5",
+    subtitle: "27 real exam questions from the ABCD_TEST screenshots (Units 1–5)",
+    questions: moodleTestUnits1to5,
+  },
   // --- UPCOMING EXAM: TOPICS 3, 4 & 5 ---
   {
     id: "topics-345-model-1",

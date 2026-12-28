@@ -2,8 +2,11 @@ import Link from "next/link";
 import { exams, totalQuestions, totalQuestionsTopics345 } from "@/data/questions";
 
 export default function Home() {
+  const moodleExams = exams.filter((e) => e.id.startsWith("moodle-"));
   const topics345Exams = exams.filter((e) => e.id.startsWith("topics-345"));
-  const pastExams = exams.filter((e) => !e.id.startsWith("topics-345"));
+  const pastExams = exams.filter(
+    (e) => !e.id.startsWith("topics-345") && !e.id.startsWith("moodle-")
+  );
 
   return (
     <main className="mx-auto w-full max-w-2xl px-4 py-10">
@@ -12,18 +15,54 @@ export default function Home() {
           <span className="rounded-full bg-blue-100 px-3 py-0.5 text-xs font-semibold text-blue-800">
             Exam Prep 🎯
           </span>
-          <span className="text-xs text-slate-500">English Translation &amp; Detailed Explanations</span>
+          <span className="text-xs text-slate-500">
+            Course-Slide Verified Answers &amp; Detailed Explanations
+          </span>
         </div>
         <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900">
           Digital Audio Processing
         </h1>
         <p className="mt-1 text-slate-600">
-          Interactive multiple-choice practice for your upcoming exam in 3 days.
+          Interactive multiple-choice practice covering Units 1 to 5.
         </p>
       </div>
 
-      {/* TOPICS 3, 4 & 5 SECTION */}
+      {/* NEW SECTION: REAL MOODLE TEST (UNITS 1 TO 5) */}
       <section className="mt-8">
+        <div className="flex items-baseline justify-between">
+          <h2 className="text-lg font-bold text-slate-900">
+            ✨ Real Moodle Test: Units 1 to 5
+          </h2>
+          <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-800">
+            NEW
+          </span>
+        </div>
+        <p className="mt-0.5 text-xs text-slate-500">
+          Exact questions captured from the online Moodle exam (Units 1–5), verified directly against the official University of Alicante lecture slides.
+        </p>
+
+        <ul className="mt-4 space-y-3">
+          {moodleExams.map((exam) => (
+            <li key={exam.id}>
+              <Link
+                href={`/quiz/${exam.id}`}
+                className="group flex items-center justify-between rounded-xl border border-emerald-500 bg-emerald-600 p-4 text-white shadow-sm transition-all hover:bg-emerald-700"
+              >
+                <div>
+                  <span className="block font-bold">{exam.title}</span>
+                  <span className="text-xs text-emerald-100">{exam.subtitle}</span>
+                </div>
+                <span className="ml-4 shrink-0 rounded-full bg-white/20 px-3.5 py-1 text-xs font-bold text-white">
+                  {exam.questions.length} Qs
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* TOPICS 3, 4 & 5 SECTION */}
+      <section className="mt-10 border-t border-slate-200 pt-8">
         <div className="flex items-baseline justify-between">
           <h2 className="text-lg font-bold text-slate-900">
             🔥 Upcoming Exam: Topics 3, 4 &amp; 5

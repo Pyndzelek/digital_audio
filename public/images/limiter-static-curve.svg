@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 360" width="460" height="360">
+  <rect width="460" height="360" fill="#ffffff" />
+
+  <defs>
+    <marker id="arrow-left" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 10 0 L 0 5 L 10 10 z" fill="#1e293b" />
+    </marker>
+    <marker id="arrow-down" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 0 L 5 10 z" fill="#1e293b" />
+    </marker>
+  </defs>
+
+  <!-- Coordinate mapping:
+       x(v_i): +30 dB -> 370, -50 dB -> 50  (4 px per dB; 10 dB = 40 px)
+         +20 -> 330, +10 -> 290, 0 -> 250, -10 -> 210, -20 -> 170, -30 -> 130, -40 -> 90, -50 -> 50
+       y(v_o): +30 dB -> 45, -50 dB -> 325  (3.5 px per dB; 10 dB = 35 px)
+         +20 -> 80, +10 -> 115, 0 -> 150, -10 -> 185, -20 -> 220, -30 -> 255, -40 -> 290, -50 -> 325
+  -->
+
+  <!-- Vertical dotted guideline at v_i = -20 dB -->
+  <line x1="170" y1="45" x2="170" y2="220" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,3" />
+
+  <!-- Top horizontal axis (v_i) pointing left -->
+  <line x1="370" y1="45" x2="36" y2="45" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow-left)" />
+  <text x="40" y="30" font-family="system-ui, sans-serif" font-size="14" fill="#1e293b">v<tspan dy="3" font-size="10">i</tspan><tspan dy="-3"> (dB)</tspan></text>
+
+  <!-- Top axis ticks -->
+  <g stroke="#1e293b" stroke-width="1.2">
+    <line x1="90"  y1="45" x2="90"  y2="57" />
+    <line x1="130" y1="45" x2="130" y2="57" />
+    <line x1="170" y1="45" x2="170" y2="57" />
+    <line x1="210" y1="45" x2="210" y2="57" />
+    <line x1="250" y1="45" x2="250" y2="57" />
+    <line x1="290" y1="45" x2="290" y2="57" />
+    <line x1="330" y1="45" x2="330" y2="57" />
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="13" fill="#334155" text-anchor="middle">
+    <text x="90"  y="36">-40</text>
+    <text x="170" y="36">-20</text>
+    <text x="250" y="36">0</text>
+    <text x="330" y="36">+20</text>
+  </g>
+
+  <!-- Right vertical axis (v_o) pointing down -->
+  <line x1="370" y1="45" x2="370" y2="336" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow-down)" />
+  <text x="382" y="336" font-family="system-ui, sans-serif" font-size="14" fill="#1e293b">v<tspan dy="3" font-size="10">o</tspan><tspan dy="-3"> (dB)</tspan></text>
+
+  <!-- Right axis ticks -->
+  <g stroke="#1e293b" stroke-width="1.2">
+    <line x1="358" y1="80"  x2="370" y2="80"  />
+    <line x1="358" y1="115" x2="370" y2="115" />
+    <line x1="358" y1="150" x2="370" y2="150" />
+    <line x1="358" y1="185" x2="370" y2="185" />
+    <line x1="358" y1="220" x2="370" y2="220" />
+    <line x1="358" y1="255" x2="370" y2="255" />
+    <line x1="358" y1="290" x2="370" y2="290" />
+    <line x1="358" y1="325" x2="370" y2="325" />
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="13" fill="#334155" text-anchor="start">
+    <text x="378" y="84">+20</text>
+    <text x="378" y="154">0</text>
+    <text x="378" y="224">-20</text>
+    <text x="378" y="294">-40</text>
+  </g>
+
+  <!-- Dashed 1:1 unity gain reference line -->
+  <line x1="170" y1="220" x2="370" y2="45" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="6,4" />
+
+  <!-- Static transfer curve: 1:1 below -20 dB, flat horizontal at -20 dB above -->
+  <polyline points="62,314.5 170,220 350,220" fill="none" stroke="#0f172a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+</svg>
